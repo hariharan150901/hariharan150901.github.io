@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hariharan Saravanan — Data Scientist</title>
+<meta name="description" content="Data Scientist — forecasting, experimentation, and agentic AI systems. $120M+ in delivered business impact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --bg-elev: #111C31;
+    --bg-elev-2: #16223B;
+    --text: #E9E7DE;
+    --text-dim: #8B93A7;
+    --text-faint: #5B6478;
+    --amber: #E8A33D;
+    --teal: #57B8AC;
+    --line: rgba(233,231,222,0.10);
+    --line-strong: rgba(233,231,222,0.20);
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .nav-name{ font-family:var(--mono); font-size:13px; letter-spacing:0.02em; color:var(--text-dim); }
+  .nav-name b{ color:var(--text); font-weight:500; }
+  .nav-links{ display:flex; gap:28px; font-size:13px; font-family:var(--mono); }
+  .nav-links a{ color:var(--text-dim); transition:color .2s; position:relative; }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--amber); }
+  .nav-links a:focus-visible{ outline:1px solid var(--amber); outline-offset:4px; }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:168px 0 64px; position:relative; }
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--teal);
+    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--teal); display:inline-block; }
+  h1{
+    font-family:var(--serif); font-weight:500; font-size:clamp(38px,6vw,68px);
+    line-height:1.06; letter-spacing:-0.01em; max-width:15ch;
+  }
+  h1 em{ font-style:italic; font-weight:300; color:var(--amber); }
+  .hero-sub{
+    margin-top:26px; max-width:52ch; font-size:18px; color:var(--text-dim); font-weight:400;
+  }
+  .hero-links{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:2px;
+    border:1px solid var(--line-strong); transition:all .2s;
+  }
+  .btn-primary{ background:var(--amber); color:#161005; border-color:var(--amber); font-weight:500; }
+  .btn-primary:hover{ background:#f0b158; }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  /* signature: signal/noise chart */
+  .chart-wrap{ margin-top:72px; }
+  .chart-label{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    display:flex; justify-content:space-between; margin-bottom:8px;
+  }
+  svg.signal{ width:100%; height:auto; display:block; }
+  .noise-path{ fill:none; stroke:var(--text-faint); stroke-width:1.5; opacity:0.55; }
+  .signal-path{
+    fill:none; stroke:var(--amber); stroke-width:2.5;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.2s 0.3s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  .baseline{ stroke:var(--line-strong); stroke-width:1; stroke-dasharray:3 4; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion: reduce){
+    .signal-path{ animation:none; stroke-dashoffset:0; }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin-top:56px;
+  }
+  .stat{ background:var(--bg); padding:26px 22px; }
+  .stat-num{ font-family:var(--serif); font-size:32px; color:var(--amber); font-weight:500; }
+  .stat-label{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:6px; }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:96px 0; border-top:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:52px; flex-wrap:wrap; gap:10px; }
+  .sec-title{ font-family:var(--serif); font-size:clamp(26px,3.4vw,36px); font-weight:500; }
+  .sec-tag{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .role{
+    display:grid; grid-template-columns:140px 1fr; gap:32px;
+    padding:28px 0; border-top:1px solid var(--line);
+  }
+  .role:last-child{ border-bottom:1px solid var(--line); }
+  .role-date{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); padding-top:4px; }
+  .role-title{ font-size:18px; font-weight:600; }
+  .role-org{ font-family:var(--mono); font-size:13px; color:var(--teal); margin-top:2px; }
+  .role-desc{ margin-top:12px; color:var(--text-dim); font-size:15px; max-width:64ch; }
+  .role-desc li{ list-style:none; position:relative; padding-left:16px; margin-top:8px; }
+  .role-desc li::before{ content:'—'; position:absolute; left:0; color:var(--text-faint); }
+  .role-desc b{ color:var(--text); font-weight:600; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .card{ background:var(--bg); padding:28px 24px; display:flex; flex-direction:column; min-height:230px; }
+  .card-eyebrow{ font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; }
+  .card-title{ font-family:var(--serif); font-size:20px; margin-top:10px; font-weight:500; line-height:1.25; }
+  .card-desc{ font-size:14px; color:var(--text-dim); margin-top:12px; flex:1; }
+  .card-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .tag{ font-family:var(--mono); font-size:11px; color:var(--teal); border:1px solid rgba(87,184,172,0.3); padding:3px 8px; border-radius:2px; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:1fr 1fr; gap:40px 60px; }
+  .skill-group-name{ font-family:var(--mono); font-size:12px; color:var(--amber); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+  .skill-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-pill{ font-size:13.5px; color:var(--text-dim); border:1px solid var(--line-strong); padding:6px 12px; border-radius:2px; }
+
+  /* ---------- CONTACT ---------- */
+  footer{ padding:96px 0 64px; border-top:1px solid var(--line); }
+  .contact-title{ font-family:var(--serif); font-size:clamp(30px,4.5vw,48px); font-weight:500; max-width:14ch; }
+  .contact-row{ margin-top:40px; display:flex; gap:36px; flex-wrap:wrap; font-family:var(--mono); font-size:14px; }
+  .contact-row a{ color:var(--text-dim); border-bottom:1px solid transparent; transition:all .2s; }
+  .contact-row a:hover{ color:var(--amber); border-color:var(--amber); }
+  .foot-note{ margin-top:64px; font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* .reveal class kept as hook only — content is always visible by default */
+  .reveal{ opacity:1; }
+
+  @media (max-width:760px){
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .projects{ grid-template-columns:1fr; }
+    .skill-groups{ grid-template-columns:1fr; }
+    .role{ grid-template-columns:1fr; gap:6px; }
+    .nav-links{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name"><b>Hariharan</b> Saravanan</div>
+    <div class="nav-links">
+      <a href="#work">Experience</a>
+      <a href="#projects">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Data Scientist</div>
+    <h1>Turning noisy data<br>into <em>signal</em> — and decisions.</h1>
+    <p class="hero-sub">I build forecasting models, run the experiments that validate them, and design agentic AI systems that put the results to work. Currently a Data Scientist III at Walmart, MS in Electrical &amp; Computer Engineering from Carnegie Mellon.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:srisarcshari@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="#work">See the work ↓</a>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-label"><span>RAW SIGNAL — LANE-LEVEL FORECAST VOLATILITY</span><span>−37.5% AFTER MODEL</span></div>
+      <svg class="signal" viewBox="0 0 1000 160" preserveAspectRatio="none" role="img" aria-label="Chart showing forecast volatility reduced by 37.5 percent">
+        <line class="baseline" x1="0" y1="80" x2="1000" y2="80"/>
+        <path class="noise-path" d="M0,70 L40,95 L80,55 L120,110 L160,60 L200,100 L240,45 L280,105 L320,65 L360,120 L400,50 L440,95 L480,40 L520,110 L560,60 L600,90 L640,45 L680,100 L720,55 L760,95 L800,60 L840,85 L880,50 L920,90 L960,65 L1000,80"/>
+        <path class="signal-path" d="M0,88 C120,84 200,78 320,76 C440,74 520,80 600,78 C720,76 800,79 880,78 C930,77.5 970,78 1000,78"/>
+      </svg>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num">$120M+</div><div class="stat-label">ANNUAL COST SAVINGS</div></div>
+      <div class="stat"><div class="stat-num">500+ hrs</div><div class="stat-label">AUTOMATED / YEAR VIA AGENTIC AI</div></div>
+      <div class="stat"><div class="stat-num">37.5%</div><div class="stat-label">LANE VOLATILITY REDUCTION</div></div>
+      <div class="stat"><div class="stat-num">11%</div><div class="stat-label">FORECAST ACCURACY GAIN</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title">Experience</div>
+      <div class="sec-tag">2020 — PRESENT</div>
+    </div>
+
+    <div class="role reveal">
+      <div class="role-date">JUL 2025 — PRESENT</div>
+      <div>
+        <div class="role-title">Data Scientist III</div>
+        <div class="role-org">Walmart Inc. · Bentonville, AR</div>
+        <ul class="role-desc">
+          <li>Built ensemble time-series forecasts for the Vendor Direct Network using <b>SQL</b> and Python, delivering <b>~$120M in annual cost savings</b>.</li>
+          <li>Architected a <b>LangGraph</b>-based multi-agent AI system automating transportation network planning, saving <b>500+ hours/year</b>.</li>
+          <li>Built a lane optimization framework using SQL/ETL pipelines and network analytics, cutting lane-level volatility by <b>37.5%</b>.</li>
+          <li>Designed lane-level A/B experiments (CatBoost) that improved import lead-time forecast accuracy by <b>11%</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role reveal">
+      <div class="role-date">JAN — JUL 2025</div>
+      <div>
+        <div class="role-title">Data Science Researcher, Materials Informatics</div>
+        <div class="role-org">Northern Illinois University · Remote</div>
+        <ul class="role-desc">
+          <li>Ran EDA, statistical inference, and hypothesis testing on 30+ material formulations, defining predictive KPIs.</li>
+          <li>Built unsupervised clustering models to segment formulations, enabling data-driven experiment prioritization.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role reveal">
+      <div class="role-date">MAY — AUG 2024</div>
+      <div>
+        <div class="role-title">AI/ML Engineering Intern</div>
+        <div class="role-org">Qorvo Inc. · Dallas, TX</div>
+        <ul class="role-desc">
+          <li>Built an LSTM-based battery State-of-Charge model hitting a <b>≤5% error target</b> across chemistries.</li>
+          <li>Productionized it as a <b>FastAPI</b> microservice with automated retraining workflows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role reveal">
+      <div class="role-date">MAR 2020 — APR 2022</div>
+      <div>
+        <div class="role-title">Data Analytics &amp; Software Development Engineer</div>
+        <div class="role-org">Raftar Formula Racing, IIT Madras · Chennai, India</div>
+        <ul class="role-desc">
+          <li>Applied statistical modeling to quantify design-parameter impact on lap-time performance; led a 6-member analytics team building Tableau dashboards.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title">Applied Research</div>
+      <div class="sec-tag">CARNEGIE MELLON, FALL 2023</div>
+    </div>
+    <div class="projects reveal">
+      <div class="card">
+        <div class="card-eyebrow">Prof. Matt Gormley</div>
+        <div class="card-title">Efficient LLM Adaptation for Domain-Specific Text Generation</div>
+        <div class="card-desc">Fine-tuned LLaMA with QLoRA and 4-bit quantization (−30% memory), optimized inference with FlashAttention (2× faster), and shipped it behind a REST API for RAG and summarization.</div>
+        <div class="card-tags"><span class="tag">QLoRA</span><span class="tag">FlashAttention</span><span class="tag">RAG</span></div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">Prof. Bhiksha Raj</div>
+        <div class="card-title">Machine Learning for Signal Processing</div>
+        <div class="card-desc">Built a blind source separation pipeline for high-dimensional sensor data — PCA, ICA, and matrix factorization — reaching ~93% accuracy in latent source estimation.</div>
+        <div class="card-tags"><span class="tag">PCA / ICA</span><span class="tag">Unsupervised</span></div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">Walmart Inc.</div>
+        <div class="card-title">Agentic AI for Network Planning</div>
+        <div class="card-desc">Designed and shipped a LangGraph multi-agent system that automates transportation network planning decisions previously done manually.</div>
+        <div class="card-tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Agentic AI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title">Skills</div>
+      <div class="sec-tag">TOOLKIT</div>
+    </div>
+    <div class="skill-groups reveal">
+      <div>
+        <div class="skill-group-name">Analytics &amp; Querying</div>
+        <div class="skill-list">
+          <span class="skill-pill">SQL</span><span class="skill-pill">Python</span><span class="skill-pill">R</span>
+          <span class="skill-pill">A/B Testing</span><span class="skill-pill">Experimental Design</span>
+          <span class="skill-pill">Bayesian Statistics</span><span class="skill-pill">Hypothesis Testing</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">Machine Learning</div>
+        <div class="skill-list">
+          <span class="skill-pill">Time Series Forecasting</span><span class="skill-pill">CatBoost</span>
+          <span class="skill-pill">XGBoost</span><span class="skill-pill">LSTMs</span>
+          <span class="skill-pill">Deep Learning</span><span class="skill-pill">Feature Engineering</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">AI / Agentic Systems</div>
+        <div class="skill-list">
+          <span class="skill-pill">LangGraph</span><span class="skill-pill">LangChain</span>
+          <span class="skill-pill">RAG</span><span class="skill-pill">LoRA / QLoRA</span>
+          <span class="skill-pill">Prompt Engineering</span><span class="skill-pill">Agent Orchestration</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-name">Production &amp; Tools</div>
+        <div class="skill-list">
+          <span class="skill-pill">Tableau</span><span class="skill-pill">FastAPI</span><span class="skill-pill">MLflow</span>
+          <span class="skill-pill">PyTorch</span><span class="skill-pill">Scikit-learn</span><span class="skill-pill">Pandas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title reveal">Let's talk about data, forecasting, or agentic AI.</div>
+    <div class="contact-row reveal">
+      <a href="mailto:srisarcshari@gmail.com">srisarcshari@gmail.com</a>
+      <a href="tel:+14124302175">+1 (412) 430-2175</a>
+      <a href="https://www.linkedin.com/in/hariharan-chithalamangalam-saravanan-a499061ab/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-note">MS Electrical &amp; Computer Engineering, Carnegie Mellon University · BTech Electrical Engineering, IIT Madras</div>
+  </div>
+</footer>
+
+<script>
+
+</script>
+
+</body>
+</html>
